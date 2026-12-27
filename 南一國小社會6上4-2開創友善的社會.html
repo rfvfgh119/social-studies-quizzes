@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>六號叔叔說故事｜智慧闖關測驗 - 南一國小社會6上4-2開創友善的社會</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#141a3d;
+    --bg-deep2:#1d2557;
+    --card:#fdfbf5;
+    --ink:#1f2333;
+    --gold:#f2a93b;
+    --gold-dark:#c9821c;
+    --teal:#2fbf9f;
+    --ember:#e85d4e;
+  }
+  *{font-family:'Noto Sans TC',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  body{
+    background: radial-gradient(circle at 20% -10%, var(--bg-deep2), var(--bg-deep) 60%);
+    min-height:100vh;
+    color:var(--ink);
+  }
+  .gate-card{
+    background:linear-gradient(180deg,#fffdf8,#fdfbf5);
+    border:1px solid rgba(0,0,0,.06);
+    box-shadow:0 10px 30px -12px rgba(0,0,0,.45);
+  }
+  .torch-bar{
+    height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;
+  }
+  .torch-bar > div{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--gold-dark),var(--gold));
+    transition:width .35s ease;
+  }
+  .option-btn{
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+    border:2px solid rgba(0,0,0,.08);
+  }
+  .option-btn:hover{transform:translateY(-2px);}
+  .option-btn.correct{
+    background:rgba(47,191,159,.14);border-color:var(--teal);
+  }
+  .option-btn.wrong{
+    background:rgba(232,93,78,.12);border-color:var(--ember);
+  }
+  .badge-tag{
+    font-size:.7rem;letter-spacing:.02em;
+    background:rgba(20,26,61,.06);border:1px solid rgba(20,26,61,.12);
+    border-radius:999px;padding:.15rem .6rem;
+  }
+  .fade-in{animation:fadeIn .35s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:999px;}
+</style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+<div id="app" class="w-full max-w-2xl"></div>
+
+<script>
+/* ============================================================
+   六號叔叔智慧闖關測驗 — 資料層（由 Python 腳本自動注入）
+   ============================================================ */
+const QUIZ_DATA = {"meta": {"subject": "社會科", "grade": "六年級", "unit": "第四單元第二課｜開創友善的社會", "topic": "性別平等、原住民族姓名權、無障礙友善設施與多元權益保障", "filename": "南一國小社會6上4-2 開創友善的社會", "summary": "以連線遊戲大改版為喻，帶你闖關性別平等與蔡阿信、雙薪家庭與性別平等工作法、原住民族恢復族語名，以及一字型門把與導盲犬等友善設計，理解教育、立法與民間力量如何開創友善社會。"}, "levels": [{"level": 1, "name": "基礎理解", "questions": [{"id": 1, "question": "早期臺灣社會流傳的「男主外，女主內」觀念，主要是指什麼情況？", "options": ["男生留在家裡照顧家人，女生出門上班", "男生出門讀書與工作，女生留在家裡照顧家人", "男女都必須出門讀書，家事請專人代勞", "不論男女，都要一起到工廠工作"], "answer": 1, "explanation": "教材指出早期社會的觀念是「男主外，女主內」，認為男生負責出門讀書、工作，女生則留在家裡照顧家人，使許多女性失去上學與選擇工作的機會。", "subject": "社會科", "unit": "開創友善的社會", "concept": "早期性別觀念", "skill": "概念辨識", "difficulty": 2}, {"id": 2, "question": "臺灣第一位女醫師「蔡阿信」，是在哪一個歷史時期到日本學醫並學成回臺？", "options": ["荷西時期", "清帝國時期", "日治時期", "戰後時期"], "answer": 2, "explanation": "教材特別提醒這是段考常見陷阱題：蔡阿信是「日治時期」離開臺灣到日本學醫，學成返臺後成為臺灣第一位女醫師，不是戰後時期喔！", "subject": "社會科", "unit": "開創友善的社會", "concept": "蔡阿信與女性先鋒", "skill": "概念辨識", "difficulty": 2}, {"id": 3, "question": "教材中提到的「雙薪家庭」，是指哪一種家庭型態？", "options": ["爸爸和媽媽都有上班賺錢的家庭", "只有爸爸同時兼差兩份工作的家庭", "祖父母與父母同住的三代家庭", "孩子放學後也要打工貼補家用的家庭"], "answer": 0, "explanation": "教材清楚定義：「爸爸媽媽都上班賺錢，叫做雙薪家庭。」在雙薪家庭中，家事與照顧小孩也應由全家一起分擔。", "subject": "社會科", "unit": "開創友善的社會", "concept": "雙薪家庭與家務分工", "skill": "概念辨識", "difficulty": 2}, {"id": 4, "question": "依據《性別平等工作法》，家裡有「未滿幾歲」的孩子時，可以依法申請育嬰假暫停工作、專心照顧孩子？", "options": ["未滿一歲", "未滿二歲", "未滿五歲", "未滿三歲"], "answer": 3, "explanation": "教材說明《性別平等工作法》保障不同性別者在職場上的權利，其中「育嬰假」規定家裡有未滿三歲的孩子時，可以依法申請暫停工作專心照顧孩子。", "subject": "社會科", "unit": "開創友善的社會", "concept": "性別平等工作法與育嬰假", "skill": "概念辨識", "difficulty": 2}, {"id": 5, "question": "在學校、圖書館或體育館常見的「性別友善廁所」，設置的主要目的是什麼？", "options": ["為了節省建築空間與水電費用", "保障多元性別者的需求，讓每個人都能安心上廁所", "專門提供給老師與工作人員使用", "為了區分不同年齡層的使用者"], "answer": 1, "explanation": "教材指出性別友善廁所是為了保障多元性別者的需求，讓每個人在學校、圖書館、體育館等公共場所都能安心如廁。", "subject": "社會科", "unit": "開創友善的社會", "concept": "性別友善廁所", "skill": "概念辨識", "difficulty": 2}, {"id": 6, "question": "臺灣原住民族的姓名在歷史上曾經兩度被迫更改，正確的先後順序為何？", "options": ["日治時期被要求改用漢名，戰後被要求改用英文名", "戰後被要求改用日本式名字，日治時期被要求登記漢名", "日治時期被要求改用日本式名字，戰後被要求登記漢名", "清帝國時期被要求改用族語拼音，戰後才恢復日本名"], "answer": 2, "explanation": "教材說明臺灣原住民族在日治時期先被要求改用日本式名字，到了戰後又被要求登記漢名，導致原有的族語名與文化受到衝擊。", "subject": "社會科", "unit": "開創友善的社會", "concept": "原住民族姓名變遷", "skill": "概念辨識", "difficulty": 2}, {"id": 7, "question": "現行法律修改後，關於臺灣原住民族身分證上的姓名登記方式，下列何者正確？", "options": ["可以讓漢名與族語拼音並列，也可以只寫族語拼音", "仍然強制一定要有漢名，不能只寫族語拼音", "只能登記漢名，族語名字僅能口頭稱呼", "必須同時寫上日文名、漢名與族語拼音"], "answer": 0, "explanation": "教材指出經過族人爭取與法律修改後，原住民族身分證上可以漢名與族語拼音並列，也可以單獨使用族語拼音，不再強迫一定要有漢名。", "subject": "社會科", "unit": "開創友善的社會", "concept": "原住民族姓名權", "skill": "概念辨識", "difficulty": 2}, {"id": 8, "question": "為什麼有些學校特地把教室原本的「圓形門把」換成「一字型門把」？", "options": ["因為圓形門把比較容易生鏽故障", "因為一字型門把的造價比圓形門把便宜很多", "為了防止學生在走廊奔跑時撞到門把", "讓手部不方便、無法抓緊旋轉的人，只要往下一壓就能開門"], "answer": 3, "explanation": "圓形門把需要緊握旋轉，對手部不方便的人就像一道鎖；換成一字型門把後，只要往下一壓就能開門，是體貼不同需求者的友善設計。", "subject": "社會科", "unit": "開創友善的社會", "concept": "無障礙與友善設計", "skill": "概念辨識", "difficulty": 2}, {"id": 9, "question": "如果一家餐廳門口貼著「禁止寵物進入」的告示，視障者帶著導盲犬可以進入嗎？", "options": ["不可以，因為導盲犬也是狗，屬於寵物的一種", "可以，導盲犬是幫視障者帶路的夥伴，公共場所依法不能拒絕", "只有在餐廳沒有其他客人時才可以進入", "必須另外付清潔費，餐廳老闆同意才能進入"], "answer": 1, "explanation": "教材強調導盲犬不是寵物，而是協助視障者帶路的專業夥伴，公共場所依法不能拒絕導盲犬進入。", "subject": "社會科", "unit": "開創友善的社會", "concept": "導盲犬權益", "skill": "概念辨識", "difficulty": 2}, {"id": 10, "question": "想要打造一個照顧不同需求的友善社會，教材提醒我們不能只靠政府，還要結合哪三股力量？", "options": ["企業、銀行、媒體", "科技、軍隊、外交", "教育、立法、民間力量", "交通、觀光、建築"], "answer": 2, "explanation": "教材點出打造友善社會的三大支柱：教育（學校教大家尊重）、立法（政府訂法律）、民間力量（民間團體幫忙發聲）。", "subject": "社會科", "unit": "開創友善的社會", "concept": "推動友善社會的力量", "skill": "概念辨識", "difficulty": 2}]}, {"level": 2, "name": "深入分析", "questions": [{"id": 11, "question": "為什麼「讀書受教育」能幫助過去的女性打破「男主外，女主內」的舊觀念？", "options": ["因為讀書能讓她們更快學會做家事和煮飯", "因為只要上過學，法律就會直接分配工作給她們", "因為讀書帶來知識與專業，能靠自己工作並自主做決定，人生不再只有顧家單一選項", "因為讀書後就完全不需要再關心家人"], "answer": 2, "explanation": "教材指出讀書能帶來知識和專業，女性一旦能靠自己的能力工作，就能自己做決定，人生不再被限制只能留在家裡顧家。", "subject": "社會科", "unit": "開創友善的社會", "concept": "教育與女性自主", "skill": "因果推演", "difficulty": 3}, {"id": 12, "question": "當日治時期的蔡阿信成為臺灣第一位女醫師後，當時臺灣社會是否就立刻實現了男女平等？", "options": ["還沒有；她是打破框架的先鋒，但當時多數家庭觀念仍未改變，平等是後來眾人慢慢爭取來的", "是的；從她開業那天起，所有女生都立刻和男生享有相同受教權", "是的；當時政府馬上制定了《性別平等工作法》", "還沒有；因為蔡阿信後來被禁止在臺灣行醫"], "answer": 0, "explanation": "教材特別提醒這是陷阱題：蔡阿信雖然是先鋒，但當時多數家庭的傳統觀念還沒改變，真正的性別平等是後來許多人長時間一步步爭取而來的。", "subject": "社會科", "unit": "開創友善的社會", "concept": "性別平等的演進", "skill": "概念辨析", "difficulty": 3}, {"id": 13, "question": "關於《性別平等工作法》與育嬰假的規定，下列哪一項說法是「錯誤」的？", "options": ["政府透過立法，保障不同性別的人在職場上的權利", "家中有未滿三歲的孩子時，可以依法申請育嬰假", "申請育嬰假可以讓家長暫停工作、專心照顧幼兒", "育嬰假是專門設計給媽媽使用的，爸爸不能申請"], "answer": 3, "explanation": "教材一再強調：「育嬰假，爸爸和媽媽都可以申請！題目只要寫『只有媽媽能請』，就是錯的。」因此選項D錯誤。", "subject": "社會科", "unit": "開創友善的社會", "concept": "性別平等工作法與育嬰假", "skill": "概念辨析", "difficulty": 3}, {"id": 14, "question": "在現代雙薪家庭中，教材建議面對洗碗、照顧小孩等家事時，應該抱持什麼樣的觀念？", "options": ["雖然媽媽也有上班，但傳統上家事還是應該全由媽媽負責", "賺錢不再只靠爸爸，家事與育兒也不再只靠媽媽，應該全家一起公平分擔", "只要把工作辭掉，就能避免所有家務分工的爭執", "誰賺的錢比較少，誰就應該包辦全部家事"], "answer": 1, "explanation": "教材指出雙薪家庭的核心精神是打破性別刻板分工：賺錢不再只靠爸爸，家事和照顧小孩也不再只靠媽媽，全家人應共同分擔。", "subject": "社會科", "unit": "開創友善的社會", "concept": "雙薪家庭與家務分工", "skill": "因果推演", "difficulty": 3}, {"id": 15, "question": "有些人覺得「只是改個名字而已，沒什麼大不了」，但為什麼被迫改名對原住民族影響非常深遠？", "options": ["因為改名會讓他們無法辦理銀行帳戶與出國護照", "因為日本名字和漢名筆畫太多，寫起來不方便", "因為名字承載著自己的語言、家族記憶與身分認同，名字被改掉會連帶造成語言和文化流失", "因為改名後就不能再居住在原本的部落裡"], "answer": 2, "explanation": "教材說明名字裡有自己的語言，也記錄著自己是誰、從哪裡來，這就是「身分認同」；一旦名字被改掉，語言和文化也會跟著流失。", "subject": "社會科", "unit": "開創友善的社會", "concept": "原住民族身分認同", "skill": "因果推演", "difficulty": 3}, {"id": 16, "question": "比較臺灣原住民族「戰後初期」與「現在」的姓名規定，最大的轉變為何？", "options": ["從強制登記漢名，轉變為尊重族人選擇，可漢名與族語並列或單獨使用族語拼音", "從只能用族語拼音，轉變為必須改用日本式名字", "從完全自由取名，轉變為必須由政府統一分配姓氏", "兩者完全相同，法律至今仍未做過任何修改"], "answer": 0, "explanation": "戰後初期原住民族被要求登記漢名；經過族人多年爭取並修法後，現在身分證已能漢名與族語拼音並列，或只寫族語拼音，讓文化得以保存。", "subject": "社會科", "unit": "開創友善的社會", "concept": "原住民族姓名權", "skill": "比較分析", "difficulty": 3}, {"id": 17, "question": "教材用「握緊拳頭試著轉開圓形門把」的體驗，最主要想讓我們理解哪一個核心概念？", "options": ["圓形門把品質太差，應該全面禁止工廠生產", "手部不方便的人本來就不適合自己進出教室", "所有公共設施每隔一年都應該全部換新", "過去許多環境設計沒有顧及不同身體條件者的需求，只要多一分同理與巧思就能減少障礙"], "answer": 3, "explanation": "教材點出本課金句：「原來不是門把壞了，是以前的設計沒想到他們。」透過換位體驗，才能發現環境中隱藏的障礙並加以改善。", "subject": "社會科", "unit": "開創友善的社會", "concept": "無障礙與友善設計", "skill": "案例詮釋", "difficulty": 3}, {"id": 18, "question": "下列哪一組設施，全部都與「一字型門把」一樣，是為了照顧不同身體行動需求而設計的友善設施？", "options": ["霓虹燈招牌、旋轉門、高台階", "無障礙坡道、公車輪椅停靠區、一字型門把", "投幣式販賣機、地下停車場、單行道", "廣告看板、付費置物櫃、路邊停車格"], "answer": 1, "explanation": "教材列舉一字型門把、無障礙坡道與公車上的輪椅停靠區，都是為了讓行動或手部不便者也能順利使用公共空間的友善設施。", "subject": "社會科", "unit": "開創友善的社會", "concept": "無障礙與友善設計", "skill": "概念辨析", "difficulty": 3}, {"id": 19, "question": "除了女性、原住民族與身心障礙者之外，教材還特別點出過去哪兩類族群的需求也容易被忽略？", "options": ["老年人的照護需求，以及兒童的受教權", "外國觀光客的住宿需求，以及運動員的獎金", "企業老闆的減稅需求，以及工廠的擴建用地", "電腦工程師的加班費，以及農夫的灌溉水權"], "answer": 0, "explanation": "教材明確提到：「過去容易被忽略的，還有老年人的照護需求，和兒童的受教權。」友善社會應照顧到每一個年齡層與族群。", "subject": "社會科", "unit": "開創友善的社會", "concept": "多元弱勢權益", "skill": "概念辨析", "difficulty": 3}, {"id": 20, "question": "在打造友善社會的三股力量中，「學校教育」、「政府立法」與「民間力量」各自扮演什麼角色？", "options": ["學校負責開罰單，政府負責教尊重，民間團體負責蓋學校", "三者做的工作完全重疊，只要保留其中一個就夠了", "學校教導尊重不同的人，政府訂定法律保障權益，民間團體則積極幫忙發聲倡議", "民間團體負責訂定法律，政府只負責出錢贊助，學校則不需要參與"], "answer": 2, "explanation": "教材清楚區分三者分工：學校透過教育教大家學會尊重，政府透過立法把保障寫成規則，民間團體則持續為弱勢發聲，三股力量缺一不可。", "subject": "社會科", "unit": "開創友善的社會", "concept": "推動友善社會的力量", "skill": "比較分析", "difficulty": 3}]}, {"level": 3, "name": "高階思考與情境應用", "questions": [{"id": 21, "question": "小傑的爸爸在科技公司上班，最近家裡剛迎接未滿一歲的小妹妹，爸爸想向公司申請育嬰假回家照顧寶寶，主管卻說：「育嬰假是給女生請的，男生應該以工作為重！」依據教材內容，主管的說法哪裡有問題？", "options": ["主管說得沒錯，因為法律規定孩子要滿三歲爸爸才能請假", "主管違反了《性別平等工作法》的精神，只要家有未滿三歲的孩子，爸爸和媽媽都依法享有申請育嬰假的權利", "主管只說錯了一半，爸爸可以請假，但必須先辭職再重新應徵", "科技公司不在《性別平等工作法》的適用範圍內"], "answer": 1, "explanation": "《性別平等工作法》保障不同性別者在職場上的平等權利，只要家有未滿三歲的孩子，爸爸和媽媽都能依法申請育嬰假，不能以性別為由拒絕。", "subject": "社會科", "unit": "開創友善的社會", "concept": "性別平等工作法與育嬰假", "skill": "情境應用", "difficulty": 4}, {"id": 22, "question": "假日你和家人去餐廳吃飯，看見一位視障先生牽著身穿工作背心的導盲犬走進來，店員立刻攔住說：「不好意思，本店規定寵物不能入內！」如果你在場，依據本課學到的知識，哪一種觀點最正確？", "options": ["店員只是照餐廳規定辦事，視障先生應該把導盲犬綁在門口", "導盲犬必須先取得餐廳其他所有客人的簽名同意才能進入", "導盲犬不是寵物，而是協助視障者行動的專業夥伴，餐廳屬於公共場所，依法不能拒絕導盲犬進入", "只要餐廳沒有養寵物，就有權力拒絕任何動物進入"], "answer": 2, "explanation": "導盲犬是協助視障者安全行動的工作夥伴，並非一般寵物；餐廳屬於公共場所，依法不得拒絕導盲犬陪同視障者進入。", "subject": "社會科", "unit": "開創友善的社會", "concept": "導盲犬權益", "skill": "情境應用", "difficulty": 4}, {"id": 23, "question": "學校要重新整修圖書館入口，目前大門前只有三階樓梯，門把也是圓形轉把。如果要運用本課「開創友善社會」的理念提出改善建議，下列哪一項方案最符合精神？", "options": ["增設無障礙坡道方便輪椅進出，並將圓形門把改為一字型下壓門把", "在樓梯旁邊貼上「輪椅請勿進入，以免危險」的警告標語", "把圓形門把換成更亮麗的金色圓形門把，讓大門看起來更氣派", "只開放給走路沒問題的同學進入，其他同學改用線上借書就好"], "answer": 0, "explanation": "友善設計的關鍵在於主動消除環境障礙：增設無障礙坡道與改裝一字型門把，能讓行動或手部不便的人同樣平等、自在地使用圖書館。", "subject": "社會科", "unit": "開創友善的社會", "concept": "無障礙與友善設計", "skill": "情境應用", "difficulty": 4}, {"id": 24, "question": "班上新轉來一位原住民族同學，他的名牌與證件上寫的是族語拼音名字，沒有漢名。有同學疑惑地說：「為什麼你沒有中文名字？這樣老師點名好麻煩！」下列哪一種回應最能展現本課強調的尊重與文化理解？", "options": ["「對啊，你還是去改一個漢名比較方便大家記住。」", "「一定是戶政事務所打錯字，身分證規定一定要有漢名才合法。」", "「族語名字只能在部落裡叫，在學校應該統一用漢名。」", "「法律已保障原住民族可以單獨登記族語拼音，名字裡承載著他的語言和文化認同，我們一起用心學會唸他的名字吧！」"], "answer": 3, "explanation": "法律修改後已允許原住民族單獨以族語拼音登記姓名；尊重並學習正確稱呼族語名，正是守護多元文化與身分認同的具體表現。", "subject": "社會科", "unit": "開創友善的社會", "concept": "原住民族身分認同", "skill": "批判思考", "difficulty": 4}, {"id": 25, "question": "某座市立體育館打算增設「性別友善廁所」，有民眾覺得原本就有男廁和女廁就夠了。若要向這位民眾說明設置的意義，以下哪個理由最貼近教材觀點？", "options": ["性別友善廁所可以立刻拆除所有男廁和女廁，省下清潔人力", "性別友善廁所能照顧多元性別者的實際需求，讓每位來到公共空間的人都能安心使用", "這只是為了配合外國觀光客習慣，本地居民其實用不到", "因為法律規定體育館不能再蓋傳統男廁和女廁"], "answer": 1, "explanation": "設置性別友善廁所並非要取消所有傳統廁所，而是為了顧及多元性別者的如廁需求，讓每個人在公共場所都能獲得安心與尊重。", "subject": "社會科", "unit": "開創友善的社會", "concept": "性別友善廁所", "skill": "情境應用", "difficulty": 4}, {"id": 26, "question": "小美非常喜歡修理機械，立志長大後要當汽車維修技師，卻被親戚勸說：「女生應該去當老師或會計，修車是男生的工作！」如果用本課「第一關：被鎖住的職業」的觀點來回應，哪一句話最恰當？", "options": ["「親戚說得有道理，歷史上女生本來就不適合做技術工作。」", "「只要蔡阿信當上女醫師後，社會就已經完全沒有性別刻板印象了。」", "「用性別限制職業是過去的舊觀念，現在只要願意學習知識與專業，每個人都能依興趣與能力選擇想走的路。」", "「那我只能等到法律規定修車廠一定要有一半女生才能去學。」"], "answer": 2, "explanation": "本課強調打破「男主外，女主內」與性別刻板限制，無論男生女生都能透過學習累積知識與專業，在各行各業發揮所長。", "subject": "社會科", "unit": "開創友善的社會", "concept": "教育與女性自主", "skill": "批判思考", "difficulty": 4}, {"id": 27, "question": "假如某個社區發現許多公車站沒有候車座椅，讓長輩站著等車非常吃力。若想有效推動改善，下列哪一種做法最能體現「教育、立法、民間力量」三者合作的精神？", "options": ["民間團體與居民蒐集長輩需求並發聲倡議，促請政府訂定設置規範與預算，同時透過社區與學校教育培養關懷與禮讓長輩的文化", "只要政府自己默默訂一條法律，完全不需要民間反映意見或學校宣導", "只靠學校發海報宣導，不需要政府編列預算改善硬體設施", "請長輩自己隨身帶折疊椅出門，不要麻煩社區和政府"], "answer": 0, "explanation": "開創友善社會不能只靠單一方，必須結合民間發聲發現需求、政府立法與制度落實、教育培養同理尊重，才能真正長久改善問題。", "subject": "社會科", "unit": "開創友善的社會", "concept": "推動友善社會的力量", "skill": "綜合分析", "difficulty": 4}, {"id": 28, "question": "為什麼教材說「要實現家庭與職場的性別平等，光靠自動自發還不夠，政府還把規則寫進法律」？", "options": ["因為如果沒有法律，爸爸和媽媽就不知道該怎麼洗碗", "因為只要有法律，所有家庭就一定不會再有任何爭執", "因為法律可以強制規定每個家庭每天誰要負責掃地", "因為觀念轉變需要時間，透過《性別平等工作法》等法律保障，才能確保不同性別者在職場上的實質權利不被剝奪"], "answer": 3, "explanation": "家庭內部的家務可以靠溝通與分擔，但職場上若缺乏明確法規保障，員工請假或升遷仍可能遭遇不公平對待，因此需要透過立法建立強制保障。", "subject": "社會科", "unit": "開創友善的社會", "concept": "性別平等工作法與育嬰假", "skill": "綜合分析", "difficulty": 4}, {"id": 29, "question": "貫穿本課四大關卡（女性受教就業、雙薪分工與性別友善、原住民族恢復族語名、一字型門把與導盲犬），這場「臺灣社會大改版」最核心的精神是什麼？", "options": ["讓所有人都過一模一樣的生活、講同一種語言、做一樣的工作", "看見過去被忽略的不同群體需求，透過調整觀念、設計與制度，讓每個人都能被尊重且平等參與社會", "只要把硬體設備全部換成最新科技，社會就會自動變得友善", "為了照顧少數族群，必須全面取消多數人原本的權益"], "answer": 1, "explanation": "本課用遊戲改版比喻社會進步：過去的規則與設計常忽略女性、多元性別、原住民族、身心障礙者、長輩與兒童的需求；開創友善社會正是看見差異、調整規則，讓每個人都能安心生活。", "subject": "社會科", "unit": "開創友善的社會", "concept": "開創友善社會的核心理念", "skill": "綜合分析", "difficulty": 4}, {"id": 30, "question": "教材結尾邀請同學「明天到學校找找看，還有哪個設計是為了照顧不同的人」。下列同學在校園裡觀察到的項目中，哪一項最能呼應這個任務的精神？", "options": ["操場跑道重新漆上鮮豔的紅色油漆", "福利社推出限時買一送一的飲料特價活動", "廁所裡加裝扶手與緊急求助鈴，以及樓梯扶手末端設有點字標示", "教室牆壁掛上段考前三名的榮譽榜單"], "answer": 2, "explanation": "廁所扶手、緊急求助鈴與扶手點字標示，都是體貼行動不便者、長輩或視障者需求的無障礙友善設計，最能呼應「照顧不同的人」的觀察任務。", "subject": "社會科", "unit": "開創友善的社會", "concept": "無障礙與友善設計", "skill": "情境應用", "difficulty": 4}]}]};
+
+/* ============================================================
+   狀態管理
+   ============================================================ */
+const state = {
+  screen: "home",              // home | levelIntro | quiz | feedback | levelResult | retry | final
+  currentLevelIdx: 0,
+  currentQIdx: 0,
+  selectedOption: null,
+  levelResults: [null, null, null],   // { score, correctCount, wrongIds:[], passed }
+  levelAnswers: [ {}, {}, {} ],        // 每關: {questionId: selectedIndex}
+  retryQueue: [],               // 目前錯題重練佇列（題目物件）
+  retryIdx: 0,
+  inRetry: false,
+  abilityStats: {},             // { skillName: {correct, total} }
+  conceptStats: {},             // { conceptName: {correct, total} }
+};
+
+const LEVEL_STYLES = [
+  {icon:"🧭", name:"基礎理解", stars:"★★☆☆☆"},
+  {icon:"🗺️", name:"深入分析", stars:"★★★☆☆"},
+  {icon:"⚔️", name:"高階思考與情境應用", stars:"★★★★☆"},
+];
+
+function currentLevel(){ return QUIZ_DATA.levels[state.currentLevelIdx]; }
+function currentQuestion(){ return currentLevel().questions[state.currentQIdx]; }
+
+/* ============================================================
+   畫面渲染
+   ============================================================ */
+const app = document.getElementById("app");
+
+function render(){
+  window.scrollTo({top:0, behavior:"instant"});
+  if(state.screen === "home") return renderHome();
+  if(state.screen === "levelIntro") return renderLevelIntro();
+  if(state.screen === "quiz") return renderQuiz();
+  if(state.screen === "feedback") return renderFeedback();
+  if(state.screen === "levelResult") return renderLevelResult();
+  if(state.screen === "retryIntro") return renderRetryIntro();
+  if(state.screen === "final") return renderFinal();
+}
+
+function renderHome(){
+  app.innerHTML = `
+    <div class="gate-card rounded-3xl p-8 text-center fade-in">
+      <p class="mono text-xs tracking-widest text-[var(--gold-dark)] mb-2">UNCLE SIX STORY LAB</p>
+      <h1 class="text-3xl font-black mb-1">六號叔叔說故事</h1>
+      <h2 class="text-lg font-bold text-[var(--gold-dark)] mb-6">智慧闖關測驗</h2>
+      <div class="bg-white/60 rounded-2xl p-4 mb-6 border border-black/5">
+        <p class="text-sm text-gray-500 mb-1">本次教材</p>
+        <p class="text-xl font-bold">${esc(QUIZ_DATA.meta.filename || QUIZ_DATA.meta.unit)}</p>
+        ${QUIZ_DATA.meta.summary ? `<p class="text-sm text-gray-600 mt-2 leading-relaxed">${esc(QUIZ_DATA.meta.summary)}</p>` : ""}
+        <p class="mono text-xs text-gray-500 mt-2">${esc(QUIZ_DATA.meta.subject)} ・ ${esc(QUIZ_DATA.meta.grade || "")}</p>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-8">
+        ${LEVEL_STYLES.map((l,i)=>`
+          <div class="rounded-xl border border-black/10 p-3">
+            <div class="text-2xl mb-1">${l.icon}</div>
+            <p class="text-xs font-bold">第${["一","二","三"][i]}關</p>
+            <p class="mono text-[10px] text-[var(--gold-dark)]">${l.stars}</p>
+          </div>
+        `).join("")}
+      </div>
+      <button onclick="startAdventure()" class="w-full bg-[var(--bg-deep)] text-white font-bold py-3 rounded-xl hover:bg-[var(--bg-deep2)] transition">
+        🚀 開始挑戰
+      </button>
+    </div>
+  `;
+}
+
+function startAdventure(){
+  state.currentLevelIdx = 0;
+  state.screen = "levelIntro";
+  render();
+}
+
+function renderLevelIntro(){
+  const idx = state.currentLevelIdx;
+  const style = LEVEL_STYLES[idx];
+  app.innerHTML = `
+    <div class="gate-card rounded-3xl p-8 text-center fade-in">
+      <div class="text-5xl mb-3">${style.icon}</div>
+      <p class="mono text-xs tracking-widest text-[var(--gold-dark)] mb-1">LEVEL ${idx+1}</p>
+      <h2 class="text-2xl font-black mb-2">第${["一","二","三"][idx]}關｜${style.name}</h2>
+      <p class="mono text-sm text-[var(--gold-dark)] mb-6">${style.stars}</p>
+      <div class="flex justify-center gap-6 text-sm text-gray-600 mb-8">
+        <div><p class="text-2xl font-bold text-[var(--ink)]">10</p><p>題數</p></div>
+        <div><p class="text-2xl font-bold text-[var(--ink)]">60</p><p>通關門檻</p></div>
+      </div>
+      <p class="text-sm text-gray-500 mb-6">準備好了嗎？這一關開始囉！</p>
+      <button onclick="beginLevelQuiz()" class="w-full bg-[var(--gold-dark)] text-white font-bold py-3 rounded-xl hover:brightness-110 transition">
+        開始挑戰
+      </button>
+    </div>
+  `;
+}
+
+function beginLevelQuiz(){
+  state.currentQIdx = 0;
+  state.selectedOption = null;
+  state.inRetry = false;
+  state.screen = "quiz";
+  render();
+}
+
+function renderProgress(current, total){
+  const pct = Math.round((current/total)*100);
+  return `<div class="torch-bar mb-2"><div style="width:${pct}%"></div></div>
+          <p class="mono text-[11px] text-white/70 text-right mb-4">${current}/${total}</p>`;
+}
+
+function renderQuiz(){
+  const q = state.inRetry ? state.retryQueue[state.retryIdx] : currentQuestion();
+  const total = state.inRetry ? state.retryQueue.length : 10;
+  const current = (state.inRetry ? state.retryIdx : state.currentQIdx) + 1;
+  const style = LEVEL_STYLES[state.currentLevelIdx];
+
+  app.innerHTML = `
+    ${renderProgress(current, total)}
+    <div class="gate-card rounded-3xl p-6 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <span class="badge-tag mono">${style.icon} 第${["一","二","三"][state.currentLevelIdx]}關${state.inRetry ? " ・錯題重練" : ""}</span>
+        <span class="badge-tag mono">${esc(q.concept)}</span>
+      </div>
+      <h3 class="text-lg font-bold mb-5 leading-relaxed">${esc(q.question)}</h3>
+      <div class="space-y-3" id="options">
+        ${q.options.map((opt,i)=>`
+          <button class="option-btn w-full text-left px-4 py-3 rounded-xl bg-white" onclick="selectOption(${i})">
+            <span class="mono text-xs text-gray-400 mr-2">${String.fromCharCode(65+i)}</span>${esc(opt)}
+          </button>
+        `).join("")}
+      </div>
+      <button id="confirmBtn" disabled onclick="confirmAnswer()"
+        class="w-full mt-6 bg-gray-300 text-white font-bold py-3 rounded-xl cursor-not-allowed transition">
+        確認答案
+      </button>
+    </div>
+  `;
+}
+
+function selectOption(i){
+  state.selectedOption = i;
+  document.querySelectorAll(".option-btn").forEach((btn,idx)=>{
+    btn.classList.toggle("ring-2", idx===i);
+    btn.classList.toggle("ring-[var(--gold-dark)]", idx===i);
+  });
+  const btn = document.getElementById("confirmBtn");
+  btn.disabled = false;
+  btn.classList.remove("bg-gray-300","cursor-not-allowed");
+  btn.classList.add("bg-[var(--bg-deep)]","hover:bg-[var(--bg-deep2)]");
+}
+
+function confirmAnswer(){
+  if(state.selectedOption === null) return;
+  const q = state.inRetry ? state.retryQueue[state.retryIdx] : currentQuestion();
+  const isCorrect = state.selectedOption === q.answer;
+
+  if(!state.inRetry){
+    state.levelAnswers[state.currentLevelIdx][q.id] = state.selectedOption;
+    recordStats(q, isCorrect);
+  }
+  state.lastCorrect = isCorrect;
+  state.screen = "feedback";
+  render();
+}
+
+function recordStats(q, isCorrect){
+  const s = state.abilityStats[q.skill] || {correct:0,total:0};
+  s.total++; if(isCorrect) s.correct++;
+  state.abilityStats[q.skill] = s;
+  const c = state.conceptStats[q.concept] || {correct:0,total:0};
+  c.total++; if(isCorrect) c.correct++;
+  state.conceptStats[q.concept] = c;
+}
+
+function renderFeedback(){
+  const q = state.inRetry ? state.retryQueue[state.retryIdx] : currentQuestion();
+  const correct = state.lastCorrect;
+  app.innerHTML = `
+    <div class="gate-card rounded-3xl p-6 fade-in">
+      <div class="text-center mb-4">
+        <div class="text-4xl mb-2">${correct ? "✅" : "❌"}</div>
+        <p class="text-xl font-black ${correct ? "text-[var(--teal)]" : "text-[var(--ember)]"}">
+          ${correct ? "答對了！漂亮！" : "再想一下！答錯很正常。"}
+        </p>
+      </div>
+      <div class="bg-white/70 rounded-2xl p-4 border border-black/5">
+        <p class="text-sm text-gray-500 mb-1">正確答案</p>
+        <p class="font-bold mb-3">${String.fromCharCode(65+q.answer)}. ${esc(q.options[q.answer])}</p>
+        <p class="text-sm text-gray-500 mb-1">解析</p>
+        <p class="text-sm leading-relaxed mb-3">${esc(q.explanation)}</p>
+        <div class="flex gap-2 flex-wrap">
+          <span class="badge-tag mono">考點：${esc(q.concept)}</span>
+          <span class="badge-tag mono">能力：${esc(q.skill)}</span>
+        </div>
+      </div>
+      <button onclick="nextQuestion()" class="w-full mt-6 bg-[var(--bg-deep)] text-white font-bold py-3 rounded-xl hover:bg-[var(--bg-deep2)] transition">
+        下一題
+      </button>
+    </div>
+  `;
+}
+
+function nextQuestion(){
+  state.selectedOption = null;
+  if(state.inRetry){
+    if(!state.lastCorrect){
+      // 答錯：保留在錯題佇列尾端，稍後再考
+      state.retryQueue.push(state.retryQueue[state.retryIdx]);
+    }
+    state.retryIdx++;
+    // 過濾掉已經跳過的（已處理）題目，改用重新計算的 remaining 清單
+    state.retryQueue = state.retryQueue.slice(state.retryIdx);
+    state.retryIdx = 0;
+    if(state.retryQueue.length === 0){
+      state.screen = "levelResult";
+    } else {
+      state.screen = "quiz";
+    }
+    render();
+    return;
+  }
+
+  state.currentQIdx++;
+  if(state.currentQIdx >= 10){
+    finishLevel();
+  } else {
+    state.screen = "quiz";
+    render();
+  }
+}
+
+function finishLevel(){
+  const level = currentLevel();
+  const answers = state.levelAnswers[state.currentLevelIdx];
+  let correctCount = 0;
+  const wrongQuestions = [];
+  level.questions.forEach(q=>{
+    if(answers[q.id] === q.answer) correctCount++;
+    else wrongQuestions.push(q);
+  });
+  const score = correctCount * 10;
+  state.levelResults[state.currentLevelIdx] = {
+    score, correctCount, wrongCount: 10-correctCount,
+    wrongQuestions, passed: score >= 60,
+  };
+  state.screen = "levelResult";
+  render();
+}
+
+function scoreComment(score){
+  if(score >= 90) return {tag:"🏆 完美通關", text:"太棒了！這一關的核心概念掌握得非常穩。"};
+  if(score >= 80) return {tag:"🔥 穩定通關", text:"表現很好！主要知識已經掌握，只需要注意少數細節。"};
+  if(score >= 60) return {tag:"⚔️ 驚險通關", text:"成功通關！但有幾個考點還需要再確認。"};
+  return {tag:"💪 尚未通關", text:"這一關還沒成功，但不用氣餒。先把錯題弄懂，再挑戰一次。"};
+}
+
+function renderLevelResult(){
+  const r = state.levelResults[state.currentLevelIdx];
+  const c = scoreComment(r.score);
+  const style = LEVEL_STYLES[state.currentLevelIdx];
+  const isLast = state.currentLevelIdx === 2;
+
+  app.innerHTML = `
+    <div class="gate-card rounded-3xl p-8 text-center fade-in">
+      <p class="mono text-xs tracking-widest text-[var(--gold-dark)] mb-1">第${["一","二","三"][state.currentLevelIdx]}關｜${style.name}</p>
+      <div class="text-4xl mb-2">${c.tag.split(" ")[0]}</div>
+      <p class="font-black text-lg mb-1">${c.tag.split(" ")[1]}</p>
+      <p class="text-5xl font-black my-4">${r.score}<span class="text-lg text-gray-400"> /100</span></p>
+      <p class="text-sm text-gray-600 mb-6">答對 ${r.correctCount} 題・答錯 ${r.wrongCount} 題</p>
+      <p class="text-sm bg-white/60 rounded-xl p-4 mb-6">${c.text}</p>
+
+      ${r.wrongQuestions.length > 0 ? `
+        <div class="text-left bg-white/60 rounded-xl p-4 mb-6">
+          <p class="text-sm font-bold mb-2">錯題清單</p>
+          <ul class="text-xs text-gray-600 space-y-1">
+            ${r.wrongQuestions.map(q=>`<li>・${esc(q.concept)}：${esc(q.question.slice(0,24))}${q.question.length>24?"...":""}</li>`).join("")}
+          </ul>
+        </div>
+      ` : ""}
+
+      <div class="flex flex-col gap-3">
+        ${r.wrongQuestions.length > 0 ? `<button onclick="startRetry()" class="w-full bg-[var(--ember)] text-white font-bold py-3 rounded-xl hover:brightness-110">📝 錯題重練</button>` : ""}
+        ${r.passed
+          ? `<button onclick="${isLast ? "goFinal()" : "nextLevel()"}" class="w-full bg-[var(--bg-deep)] text-white font-bold py-3 rounded-xl hover:bg-[var(--bg-deep2)]">${isLast ? "查看學習診斷 📊" : "繼續挑戰下一關 🚀"}</button>`
+          : `<button onclick="retryLevel()" class="w-full bg-[var(--gold-dark)] text-white font-bold py-3 rounded-xl hover:brightness-110">重新挑戰這一關</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function startRetry(){
+  const r = state.levelResults[state.currentLevelIdx];
+  state.retryQueue = [...r.wrongQuestions];
+  state.retryIdx = 0;
+  state.inRetry = true;
+  state.screen = "retryIntro";
+  render();
+}
+
+function renderRetryIntro(){
+  app.innerHTML = `
+    <div class="gate-card rounded-3xl p-8 text-center fade-in">
+      <div class="text-4xl mb-3">📝</div>
+      <h2 class="text-xl font-black mb-2">錯題重練</h2>
+      <p class="text-sm text-gray-600 mb-6">這個考點很容易混淆，記住這個關鍵！本次只練習你答錯的 ${state.retryQueue.length} 題，全部答對就能離開。</p>
+      <button onclick="state.screen='quiz'; render();" class="w-full bg-[var(--bg-deep)] text-white font-bold py-3 rounded-xl hover:bg-[var(--bg-deep2)]">
+        開始重練
+      </button>
+    </div>
+  `;
+}
+
+function retryLevel(){
+  state.levelAnswers[state.currentLevelIdx] = {};
+  state.currentQIdx = 0;
+  state.inRetry = false;
+  state.screen = "quiz";
+  render();
+}
+
+function nextLevel(){
+  state.currentLevelIdx++;
+  state.screen = "levelIntro";
+  render();
+}
+
+function goFinal(){
+  state.screen = "final";
+  render();
+}
+
+function renderFinal(){
+  const totalScore = state.levelResults.reduce((a,r)=>a+r.score,0);
+  const totalCorrect = state.levelResults.reduce((a,r)=>a+r.correctCount,0);
+  const totalWrong = 30 - totalCorrect;
+
+  const conceptEntries = Object.entries(state.conceptStats)
+    .map(([name,s])=>({name, pct: Math.round((s.correct/s.total)*100)}))
+    .sort((a,b)=>b.pct-a.pct);
+  const strongest = conceptEntries.slice(0,3);
+  const weakest = [...conceptEntries].sort((a,b)=>a.pct-b.pct).slice(0,3);
+
+  const abilityEntries = Object.entries(state.abilityStats)
+    .map(([name,s])=>({name, pct: Math.round((s.correct/s.total)*100)}))
+    .sort((a,b)=>b.pct-a.pct);
+
+  app.innerHTML = `
+    <div class="gate-card rounded-3xl p-8 fade-in">
+      <div class="text-center mb-6">
+        <p class="mono text-xs tracking-widest text-[var(--gold-dark)] mb-1">UNCLE SIX DIAGNOSIS</p>
+        <h2 class="text-2xl font-black mb-1">六號叔叔學習診斷</h2>
+        <p class="text-5xl font-black my-3">${totalScore}<span class="text-lg text-gray-400"> /300</span></p>
+        <p class="text-sm text-gray-600">答對 ${totalCorrect} 題・答錯 ${totalWrong} 題</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-6">
+        ${state.levelResults.map((r,i)=>`
+          <div class="rounded-xl border border-black/10 p-3 text-center">
+            <p class="text-xs text-gray-500">第${["一","二","三"][i]}關</p>
+            <p class="text-xl font-black">${r.score}</p>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="bg-white/60 rounded-2xl p-4 mb-4">
+        <p class="text-sm font-bold mb-2">能力分析</p>
+        ${abilityEntries.map(a=>`
+          <div class="mb-2">
+            <div class="flex justify-between text-xs mb-1"><span>${esc(a.name)}</span><span class="mono">${a.pct}%</span></div>
+            <div class="torch-bar" style="background:rgba(0,0,0,.08)"><div style="width:${a.pct}%"></div></div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 mb-4">
+        <div class="bg-white/60 rounded-2xl p-4">
+          <p class="text-sm font-bold mb-2">✓ 學習優勢</p>
+          <ul class="text-xs text-gray-700 space-y-1">
+            ${strongest.map(c=>`<li>✓ ${esc(c.name)}（${c.pct}%）</li>`).join("")}
+          </ul>
+        </div>
+        <div class="bg-white/60 rounded-2xl p-4">
+          <p class="text-sm font-bold mb-2">⚠ 待加強領域</p>
+          <ul class="text-xs text-gray-700 space-y-1">
+            ${weakest.map(c=>`<li>⚠ ${esc(c.name)}（${c.pct}%）</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-[var(--bg-deep)] text-white rounded-2xl p-4 mb-6">
+        <p class="text-sm font-bold mb-1">💡 學習建議</p>
+        <p class="text-xs leading-relaxed opacity-90">
+          建議重新複習「${esc(weakest[0]?.name || "")}」相關內容，
+          並特別留意容易混淆的概念。掌握這些考點之後，你的學習就會更完整！
+        </p>
+      </div>
+
+      <button onclick="restartAll()" class="w-full bg-[var(--gold-dark)] text-white font-bold py-3 rounded-xl hover:brightness-110">
+        🔄 重新挑戰全部
+      </button>
+    </div>
+  `;
+}
+
+function restartAll(){
+  state.screen = "home";
+  state.currentLevelIdx = 0;
+  state.currentQIdx = 0;
+  state.selectedOption = null;
+  state.levelResults = [null,null,null];
+  state.levelAnswers = [{},{},{}];
+  state.retryQueue = [];
+  state.retryIdx = 0;
+  state.inRetry = false;
+  state.abilityStats = {};
+  state.conceptStats = {};
+  render();
+}
+
+function esc(str){
+  const div = document.createElement("div");
+  div.textContent = String(str ?? "");
+  return div.innerHTML;
+}
+
+render();
+</script>
+</body>
+</html>
